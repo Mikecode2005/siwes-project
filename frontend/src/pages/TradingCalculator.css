@@ -1,0 +1,250 @@
+/* TradingCalculator.css */
+.trading-calculator {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Custom scrollbar */
+.trading-calculator ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.trading-calculator ::-webkit-scrollbar-track {
+  background: #374151;
+  border-radius: 3px;
+}
+
+.trading-calculator ::-webkit-scrollbar-thumb {
+  background: #6b7280;
+  border-radius: 3px;
+}
+
+.trading-calculator ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Input field styles */
+.trading-calculator input[type="number"] {
+  transition: all 0.2s ease-in-out;
+}
+
+.trading-calculator input[type="number"]:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.trading-calculator input[type="number"]:hover {
+  border-color: #4b5563;
+}
+
+/* Button animations */
+.trading-calculator button {
+  transition: all 0.2s ease-in-out;
+  transform: translateY(0);
+}
+
+.trading-calculator button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.trading-calculator button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Trading style buttons active state */
+.trading-calculator .bg-blue-600 {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Card hover effects */
+.trading-calculator .bg-gray-800 {
+  transition: all 0.3s ease-in-out;
+}
+
+.trading-calculator .bg-gray-800:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Risk/Reward ratio animation */
+.trading-calculator .bg-gray-700 {
+  position: relative;
+  overflow: hidden;
+}
+
+.trading-calculator .bg-gray-700::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease-in-out;
+}
+
+.trading-calculator .bg-gray-700:hover::before {
+  left: 100%;
+}
+
+/* Stop Loss and Take Profit cards */
+.trading-calculator .bg-red-900\/30 {
+  position: relative;
+  overflow: hidden;
+}
+
+.trading-calculator .bg-green-900\/30 {
+  position: relative;
+  overflow: hidden;
+}
+
+.trading-calculator .bg-red-900\/30::after,
+.trading-calculator .bg-green-900\/30::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+.trading-calculator .bg-red-900\/30::after {
+  background: linear-gradient(90deg, transparent, #ef4444, transparent);
+}
+
+.trading-calculator .bg-green-900\/30::after {
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+}
+
+/* Confidence bar animation */
+.trading-calculator .bg-gray-700 .rounded-full > div {
+  transition: width 1s ease-in-out;
+}
+
+/* Loading state animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.trading-calculator button:disabled {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Key factors list animation */
+.trading-calculator ul li {
+  animation: slideIn 0.3s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.trading-calculator ul li:nth-child(1) { animation-delay: 0.1s; }
+.trading-calculator ul li:nth-child(2) { animation-delay: 0.2s; }
+.trading-calculator ul li:nth-child(3) { animation-delay: 0.3s; }
+.trading-calculator ul li:nth-child(4) { animation-delay: 0.4s; }
+.trading-calculator ul li:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Current price button animation */
+.trading-calculator .absolute button {
+  animation: price-pulse 2s ease-in-out infinite;
+}
+
+@keyframes price-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .trading-calculator {
+    padding: 1rem;
+  }
+  
+  .trading-calculator .grid {
+    gap: 1rem;
+  }
+  
+  .trading-calculator .p-6 {
+    padding: 1rem;
+  }
+  
+  .trading-calculator .text-3xl {
+    font-size: 1.5rem;
+  }
+  
+  .trading-calculator .text-2xl {
+    font-size: 1.25rem;
+  }
+}
+
+/* Dark mode enhancements */
+@media (prefers-color-scheme: dark) {
+  .trading-calculator {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+}
+
+/* Print styles */
+@media print {
+  .trading-calculator button {
+    display: none;
+  }
+  
+  .trading-calculator .bg-gray-800 {
+    background: white !important;
+    color: black !important;
+    border: 1px solid #ccc !important;
+  }
+}
+
+/* Accessibility improvements */
+.trading-calculator input[type="number"]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.trading-calculator button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .trading-calculator {
+    background: #000;
+  }
+  
+  .trading-calculator .bg-gray-800 {
+    background: #111 !important;
+    border: 2px solid #333 !important;
+  }
+  
+  .trading-calculator .text-gray-400 {
+    color: #ccc !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .trading-calculator * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

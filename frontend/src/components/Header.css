@@ -1,0 +1,58 @@
+.header {
+  backdrop-filter: blur(10px);
+  background: rgba(17, 24, 39, 0.95);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    rgba(59, 130, 246, 0.1) 0%, 
+    rgba(16, 185, 129, 0.1) 50%, 
+    rgba(245, 158, 11, 0.1) 100%);
+  z-index: -1;
+}
+
+.price-up {
+  color: #10b981 !important;
+  animation: priceUp 0.5s ease-out;
+}
+
+.price-down {
+  color: #ef4444 !important;
+  animation: priceDown 0.5s ease-out;
+}
+
+@keyframes priceUp {
+  0% {
+    color: inherit;
+    transform: scale(1);
+  }
+  50% {
+    color: #10b981;
+    transform: scale(1.1);
+  }
+  100% {
+    color: #10b981;
+    transform: scale(1);
+  }
+}
+
+@keyframes priceDown {
+  0% {
+    color: inherit;
+    transform: scale(1);
+  }
+  50% {
+    color: #ef4444;
+    transform: scale(1.1);
+  }
+  100% {
+    color: #ef4444;
+    transform: scale(1);
+  }
+}
